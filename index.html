@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to test delivery estimates from product page to checkout | RAAS Digital</title>
+<meta name="description" content="Test delivery estimates across the product page, cart, and checkout with postcode, order cutoff, and split shipment scenarios.">
+<style>
+:root { color-scheme: light; background: #f8faf8; color: #182924; }
+* { box-sizing: border-box; }
+body { margin: 0; font: 1.125rem/1.7 system-ui, sans-serif; }
+main { max-width: 48rem; margin: 0 auto; padding: clamp(2.5rem, 8vw, 6rem) clamp(1.25rem, 5vw, 2rem); }
+h1 { font: 700 clamp(2.2rem, 7vw, 3.65rem)/1.12 Georgia, serif; letter-spacing: -.025em; margin: 0 0 1rem; }
+h2 { font-size: 1.45rem; line-height: 1.3; margin: 2.4rem 0 .65rem; }
+p { margin: 0 0 1.2rem; }
+.byline { padding-block-end: 1.05rem; border-block-end: 1px solid #a5bcb0; margin-block-end: 1.75rem; }
+a { color: #146248; text-underline-offset: .17em; }
+a:focus-visible { outline: 3px solid #146248; outline-offset: 3px; }
+</style>
+</head>
+<body>
+<main>
+<article>
+<h1>How to test delivery estimates from product page to checkout</h1>
+<p class="byline">By <a href="https://raasdigital.org/">RAAS Digital</a></p>
+<p>An online store can promise Friday delivery on a product page and show Monday at checkout. Sometimes the shopper’s postcode, delivery method, or order time explains the change. The release test should show both whether the estimate was correct and whether the shopper could understand why it changed.</p>
+<h2>Start with a destination and an order time</h2>
+<p>Choose a product stocked in one fulfilment location and two test postcodes with different delivery schedules. Record the store’s time zone, order cutoff, and expected delivery window for each postcode. If the product page has no destination yet, check that its wording makes clear which estimate is provisional.</p>
+<p>For each postcode, open a fresh session and follow the same product through the product page, cart and checkout. Record the promised date or range at each step. Note when the store first knows the destination and which shipping method is selected. An estimate that changes at that point can be correct, but the new date should appear close to the updated shipping choice.</p>
+<h2>Cross the cutoff and change the cart</h2>
+<p>Use a test environment to repeat the same journey just before and just after the cutoff. Choose a case where the cutoff affects the promised day, such as Friday afternoon with no Saturday dispatch. Keep the postcode, product, and delivery method fixed so the order time is the only variable.</p>
+<p>Then add a product with a longer lead time. Check whether the store will ship the items together or split them into separate shipments. The checkout should show the resulting dates clearly. Verify that switching to a faster shipping method recalculates the estimate for the actual cart, including any items that cannot ship faster.</p>
+<h2>Check what survives a change of address</h2>
+<p>Change the postcode after selecting a delivery option. Check that the estimate refreshes, the previous amount or date does not stay on screen as if it were current, and any unavailable option is replaced with a clear choice. Repeat with a slow connection so you can see what happens while the quote is being recalculated.</p>
+<p>For each case, save the product and postcode, the time, the selected shipping method, and the dates shown at each stage. If two screens disagree, start with the first point where the dates diverge. That helps identify whether the product page used stale assumptions, the cart combined incompatible estimates, or checkout applied a different shipping rule.</p>
+</article>
+</main>
+</body>
+</html>
